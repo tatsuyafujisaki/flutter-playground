@@ -22,7 +22,7 @@ class AuthViewModel extends _$AuthViewModel {
   Future<User?> signInAnonymously() {
     final authRepository = ref.read(authRepositoryProvider);
     if (authRepository.currentUser case final currentUser?) {
-      return Future.value(state = currentUser);
+      return Future.syncValue(state = currentUser);
     }
     return _pendingSignIn ??= _performSignIn(authRepository);
   }

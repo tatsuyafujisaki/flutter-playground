@@ -1,7 +1,7 @@
 import 'dart:io';
 
 Future<void> main() async {
-  final future1 = Future<String>.value('🍎');
+  final future1 = Future<String>.syncValue('🍎');
   final future2 = Future<String>.error('☠️');
 
   await _printFuture(future1);

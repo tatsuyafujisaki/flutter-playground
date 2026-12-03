@@ -54,7 +54,6 @@ firebase-debug.*.log
 firebase-*.zip
 emulator-ui/
 hosting/.cache
-functions/lib/
 functions/node_modules/
 functions/.env
 functions/package-lock.json

@@ -2,9 +2,9 @@ import { defineSecret } from "firebase-functions/params";
 import { HttpsError, onCall } from "firebase-functions/https";
 import { AccessToken } from "livekit-server-sdk";
 
-export { searchNearbyChainCafes } from "./chain_cafes";
+export { searchNearbyChainCafes } from "./chain_cafes.ts";
 
-const livekitUrl =defineSecret("LIVEKIT_URL");
+const livekitUrl = defineSecret("LIVEKIT_URL");
 const livekitApiKey = defineSecret("LIVEKIT_API_KEY");
 const livekitApiSecret = defineSecret("LIVEKIT_API_SECRET");
 
