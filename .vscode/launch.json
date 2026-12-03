@@ -6,8 +6,6 @@
       "request": "launch",
       "type": "dart",
       "args": [
-        "--flavor",
-        "dev",
         "--dart-define-from-file=dart_defines.json"
       ]
     },
@@ -27,8 +25,6 @@
       "type": "dart",
       "flutterMode": "profile",
       "args": [
-        "--flavor",
-        "dev",
         "--dart-define-from-file=dart_defines.json"
       ]
     },
@@ -49,8 +45,6 @@
       "type": "dart",
       "flutterMode": "release",
       "args": [
-        "--flavor",
-        "dev",
         "--dart-define-from-file=dart_defines.json"
       ]
     },
