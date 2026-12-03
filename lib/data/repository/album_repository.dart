@@ -11,19 +11,26 @@ const _baseUrl = 'https://jsonplaceholder.typicode.com';
 
 /// Provides the singleton [AlbumRepository] instance.
 @Riverpod(keepAlive: true)
-AlbumRepository albumRepository(Ref ref) =>
-    AlbumRepository(ref.watch(dioProvider));
+AlbumRepository albumRepository(Ref ref) {
+  final dio = ref.watch(dioProvider);
+  // The clone shares the HTTP client adapter of the shared Dio client, which
+  // closes it, so the clone isn't closed here.
+  return AlbumRepository(
+    dio.clone(options: dio.options.copyWith(baseUrl: _baseUrl)),
+  );
+}
 
 /// A repository for performing CRUD operations on [Album] resources.
 class const AlbumRepository(final Dio _dio) {
-  /// Creates an [AlbumRepository] with the given [Dio] client.
+  /// Creates an [AlbumRepository] with the given [Dio] client, whose base URL
+  /// must be the root of the album API.
   this;
 
   /// https://docs.flutter.dev/cookbook/networking/fetch-data#2-make-a-network-request
   Future<List<Album>> getAlbums() async {
     final data = await _fetch(
       'Failed to get albums.',
-      () => _dio.get<List<dynamic>>('$_baseUrl/albums'),
+      () => _dio.get<List<dynamic>>('/albums'),
     );
     return data
         .map((map) => Album.fromJson(map as Map<String, dynamic>))
@@ -34,7 +41,7 @@ class const AlbumRepository(final Dio _dio) {
   Future<Album> getAlbum({required int id}) async => Album.fromJson(
     await _fetch(
       'Failed to get an album.',
-      () => _dio.get<Map<String, dynamic>>('$_baseUrl/albums/$id'),
+      () => _dio.get<Map<String, dynamic>>('/albums/$id'),
     ),
   );
 
@@ -43,7 +50,7 @@ class const AlbumRepository(final Dio _dio) {
       Album.fromJson(
         await _fetch(
           'Failed to post an album.',
-          () => _dio.post<Map<String, dynamic>>('$_baseUrl/albums', data: body),
+          () => _dio.post<Map<String, dynamic>>('/albums', data: body),
         ),
       );
 
@@ -54,14 +61,14 @@ class const AlbumRepository(final Dio _dio) {
   }) async => Album.fromJson(
     await _fetch(
       'Failed to update an album.',
-      () => _dio.put<Map<String, dynamic>>('$_baseUrl/albums/$id', data: body),
+      () => _dio.put<Map<String, dynamic>>('/albums/$id', data: body),
     ),
   );
 
   /// https://docs.flutter.dev/cookbook/networking/delete-data#2-delete-data-on-the-server
   Future<void> deleteAlbum({required int id}) => _send(
     'Failed to delete an album.',
-    () => _dio.delete<void>('$_baseUrl/albums/$id'),
+    () => _dio.delete<void>('/albums/$id'),
   );
 
   /// Sends a request with [send], logging the response and throwing an
