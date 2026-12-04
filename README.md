@@ -47,10 +47,11 @@ LiveKit, and WebView) backed by Firebase.
    fvm dart run build_runner build
    ```
 
-5. Run the app:
+5. Run the app. The `dev` flavor is the default. To run the `prod` flavor, add
+   `--flavor prod`.
 
    ```shell
-   fvm flutter run --flavor dev --dart-define-from-file=dart_defines.json
+   fvm flutter run --dart-define-from-file=dart_defines.json
    ```
 
 ## Secrets
