@@ -11,17 +11,8 @@ sealed class LiveKitTokenResponse with _$LiveKitTokenResponse {
     /// The WebSocket URL of the LiveKit Cloud server.
     required String url,
 
-    /// The room name that [token] grants access to.
-    required String roomName,
-
     /// The generated LiveKit access token (JWT).
     required String token,
-
-    /// The participant identity bound to [token].
-    required String identity,
-
-    /// The Unix timestamp (in seconds) when [token] expires.
-    required int expiresAt,
   }) = _LiveKitTokenResponse;
 
   /// Creates a [LiveKitTokenResponse] from a JSON map.

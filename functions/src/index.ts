@@ -13,15 +13,11 @@ const ROOM_NAME_REGEX = /^[a-zA-Z0-9._-]{1,128}$/;
 
 interface GenerateLiveKitTokenRequest {
   roomName?: unknown;
-  role?: unknown;
 }
 
 interface GenerateLiveKitTokenResponse {
   url: string;
-  roomName: string;
   token: string;
-  identity: string;
-  expiresAt: number;
 }
 
 export const generateLiveKitToken = onCall<
@@ -56,14 +52,6 @@ export const generateLiveKitToken = onCall<
       );
     }
 
-    const rawRole = request.data?.role ?? "publisher";
-    if (rawRole !== "publisher" && rawRole !== "subscriber") {
-      throw new HttpsError(
-        "invalid-argument",
-        "role must be either 'publisher' or 'subscriber'.",
-      );
-    }
-
     const url = livekitUrl.value().trim();
     const apiKey = livekitApiKey.value().trim();
     const apiSecret = livekitApiSecret.value().trim();
@@ -74,29 +62,18 @@ export const generateLiveKitToken = onCall<
       );
     }
 
-    const identity = request.auth.uid;
     const accessToken = new AccessToken(apiKey, apiSecret, {
-      identity,
+      identity: request.auth.uid,
       ttl: TOKEN_EXPIRATION_SECONDS,
     });
     accessToken.addGrant({
       roomJoin: true,
       room: roomName,
-      canPublish: rawRole !== "subscriber",
+      canPublish: true,
       canSubscribe: true,
       canPublishData: true,
     });
 
-    const token = await accessToken.toJwt();
-    const expiresAt =
-      Math.floor(Date.now() / 1000) + TOKEN_EXPIRATION_SECONDS;
-
-    return {
-      url,
-      roomName,
-      token,
-      identity,
-      expiresAt,
-    };
+    return { url, token: await accessToken.toJwt() };
   },
 );
