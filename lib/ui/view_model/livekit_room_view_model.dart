@@ -5,6 +5,7 @@ import 'package:cloud_functions/cloud_functions.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_playground/data/repository/livekit_token_repository.dart';
+import 'package:flutter_playground/extension/firebase_exception_extension.dart';
 import 'package:flutter_playground/ui/view_model/auth_view_model.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:livekit_client/livekit_client.dart';
@@ -251,10 +252,7 @@ class LiveKitRoomViewModel extends _$LiveKitRoomViewModel {
         return;
       }
       state = LiveKitRoomState(
-        status: .new(.tokenFetchFailed, switch (error.message) {
-          final message? => '${error.code}: $message',
-          null => error.code,
-        }),
+        status: .new(.tokenFetchFailed, error.displayMessage),
       );
     } on Exception catch (error, stackTrace) {
       developer.log(

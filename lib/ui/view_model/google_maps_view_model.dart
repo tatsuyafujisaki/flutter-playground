@@ -5,6 +5,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_playground/data/model/chain_cafe.dart';
 import 'package:flutter_playground/data/repository/places_repository.dart';
 import 'package:flutter_playground/data/wrapper/geolocator_wrapper.dart';
+import 'package:flutter_playground/extension/firebase_exception_extension.dart';
 import 'package:flutter_playground/ui/view_model/auth_view_model.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:geolocator/geolocator.dart';
@@ -193,8 +194,7 @@ class GoogleMapsViewModel extends _$GoogleMapsViewModel {
   // Firebase exceptions include their stack trace in `toString()`, which is
   // too long for a snackbar.
   String _describeError(Exception error) => switch (error) {
-    FirebaseException(:final message?) => message,
-    FirebaseException(:final code) => code,
+    FirebaseException() => error.displayMessage,
     _ => '$error',
   };
 }
