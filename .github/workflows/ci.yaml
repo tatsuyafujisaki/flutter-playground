@@ -57,4 +57,4 @@ jobs:
         with:
           node-version-file: functions/package.json
       - run: npm install --no-package-lock
-      - run: npx tsc --noEmit
+      - run: npx tsc
