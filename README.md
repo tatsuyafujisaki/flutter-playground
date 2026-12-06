@@ -5,13 +5,7 @@ LiveKit, and WebView) backed by Firebase.
 
 ## Setup
 
-1. Install the Flutter SDK pinned in `.fvmrc` with [FVM](https://fvm.app):
-
-   ```shell
-   fvm install
-   ```
-
-2. Create `dart_defines.json` in the repository root. This file is ignored by
+1. Create `dart_defines.json` in the repository root. This file is ignored by
    Git.
 
    ```json
@@ -35,23 +29,23 @@ LiveKit, and WebView) backed by Firebase.
    on the server. See
    [Cloud Functions for Firebase](#cloud-functions-for-firebase).
 
-3. Generate the Firebase options with the
+2. Generate the Firebase options with the
    [FlutterFire CLI](https://firebase.google.com/docs/flutter/setup). This creates
    `lib/firebase_options_dev.dart` and `lib/firebase_options_prod.dart`, which are
    ignored by Git.
 
-4. Get packages and generate code (Freezed, `json_serializable`, and Riverpod):
+3. Get packages and generate code (Freezed, `json_serializable`, and Riverpod):
 
    ```shell
-   fvm flutter pub get
-   fvm dart run build_runner build
+   flutter pub get
+   dart run build_runner build
    ```
 
-5. Run the app. The `dev` flavor is the default. To run the `prod` flavor, add
+4. Run the app. The `dev` flavor is the default. To run the `prod` flavor, add
    `--flavor prod`.
 
    ```shell
-   fvm flutter run --dart-define-from-file=dart_defines.json
+   flutter run --dart-define-from-file=dart_defines.json
    ```
 
 ## Secrets
