@@ -5,7 +5,7 @@ import 'package:cloud_functions/cloud_functions.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_playground/data/repository/livekit_token_repository.dart';
-import 'package:flutter_playground/extension/firebase_exception_extension.dart';
+import 'package:flutter_playground/extension/exception_extension.dart';
 import 'package:flutter_playground/ui/view_model/auth_view_model.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:livekit_client/livekit_client.dart';
@@ -215,7 +215,7 @@ class LiveKitRoomViewModel extends _$LiveKitRoomViewModel {
           error: error,
           stackTrace: stackTrace,
         );
-        publishWarning = .new(.cameraUnavailable, '$error');
+        publishWarning = .new(.cameraUnavailable, error.displayMessage);
       }
       if (await _isRoomStale(room)) {
         return;
@@ -229,7 +229,7 @@ class LiveKitRoomViewModel extends _$LiveKitRoomViewModel {
           error: error,
           stackTrace: stackTrace,
         );
-        publishWarning ??= .new(.microphoneUnavailable, '$error');
+        publishWarning ??= .new(.microphoneUnavailable, error.displayMessage);
       }
       if (await _isRoomStale(room)) {
         return;
@@ -264,7 +264,7 @@ class LiveKitRoomViewModel extends _$LiveKitRoomViewModel {
       if (!ref.mounted) {
         return;
       }
-      state = LiveKitRoomState(status: .new(.joinFailed, '$error'));
+      state = LiveKitRoomState(status: .new(.joinFailed, error.displayMessage));
     }
   }
 
@@ -344,7 +344,7 @@ class LiveKitRoomViewModel extends _$LiveKitRoomViewModel {
       if (!ref.mounted) {
         return;
       }
-      state = state.copyWith(status: .new(failureType, '$error'));
+      state = state.copyWith(status: .new(failureType, error.displayMessage));
     }
   }
 }
