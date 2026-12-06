@@ -31,7 +31,7 @@ class const ExternalStorageActionPreview({
 
 class _ExternalStorageActionPreviewState
     extends State<ExternalStorageActionPreview> {
-  bool _isRunning = false;
+  var _isRunning = false;
   String? _status;
 
   Future<void> _run() async {

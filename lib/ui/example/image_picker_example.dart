@@ -15,7 +15,7 @@ class const _MyStatefulWidget() extends StatefulWidget {
 }
 
 class _MyStatefulWidgetState extends State<_MyStatefulWidget> {
-  bool _isPicking = false;
+  var _isPicking = false;
   String? _status;
 
   Future<void> _pickImages() async {

@@ -29,9 +29,9 @@ class const WebViewPage({
 class _WebViewPageState extends State<WebViewPage> {
   final WebViewController _controller = .new();
   final WebViewCookieManager _cookieManager = .new();
-  String _title = '';
-  bool _canGoBack = false;
-  bool _canGoForward = false;
+  var _title = '';
+  var _canGoBack = false;
+  var _canGoForward = false;
 
   @override
   void initState() {

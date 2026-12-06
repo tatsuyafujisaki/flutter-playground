@@ -11,7 +11,7 @@ class const _MyStatefulWidget() extends StatefulWidget {
 }
 
 class _MyStatefulWidgetState extends State<_MyStatefulWidget> {
-  bool _isMenuOpen = false;
+  var _isMenuOpen = false;
 
   @override
   Widget build(BuildContext context) => MenuAnchor(

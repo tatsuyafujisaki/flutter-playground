@@ -31,7 +31,7 @@ class _MyStatefulWidgetState extends ConsumerState<_MyStatefulWidget> {
   ]);
 
   Uint8List _imageBytes = _samplePngBytes;
-  bool _isLoading = false;
+  var _isLoading = false;
   String? _errorMessage;
 
   Future<void> _downloadImage() async {
