@@ -1,14 +1,10 @@
-import { defineBoolean, defineSecret } from "firebase-functions/params";
+import { defineSecret } from "firebase-functions/params";
 import { HttpsError, onCall } from "firebase-functions/https";
 import * as logger from "firebase-functions/logger";
 
-const googlePlacesApiKey = defineSecret("GOOGLE_PLACES_API_KEY");
+import { enforceAppCheck } from "./config.ts";
 
-// Rejects calls without a valid App Check token when the ENFORCE_APP_CHECK
-// environment variable is "true". Enable it only after the attestation
-// providers (and debug tokens for debug builds) are registered in the Firebase
-// console; otherwise every call is rejected.
-const enforceAppCheck = defineBoolean("ENFORCE_APP_CHECK", { default: false });
+const googlePlacesApiKey = defineSecret("GOOGLE_PLACES_API_KEY");
 
 const TEXT_SEARCH_URL = "https://places.googleapis.com/v1/places:searchText";
 const SOLUTION_ID = "gmp_git_agentskills_v1";
@@ -191,7 +187,6 @@ export const searchNearbyChainCafes = onCall<
   Promise<SearchNearbyChainCafesResponse>
 >(
   {
-    region: "asia-northeast1",
     secrets: [googlePlacesApiKey],
     enforceAppCheck,
   },

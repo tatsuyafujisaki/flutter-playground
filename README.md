@@ -78,7 +78,7 @@ firebase functions:secrets:set GOOGLE_PLACES_API_KEY
 ### App Check
 
 The app sends [App Check](https://firebase.google.com/docs/app-check) tokens,
-but `searchNearbyChainCafes` enforces them only when the `ENFORCE_APP_CHECK`
+but the callable functions enforce them only when the `ENFORCE_APP_CHECK`
 environment variable is `true`. To turn on enforcement for a Firebase project:
 
 1. In the Firebase console, go to **App Check** and register the Android app
