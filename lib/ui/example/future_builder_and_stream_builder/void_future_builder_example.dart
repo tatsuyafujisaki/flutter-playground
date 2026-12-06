@@ -1,5 +1,5 @@
 import 'package:flutter/widget_previews.dart';
-import 'package:flutter_playground/ui/example/future_builder_and_stream_builder/future_builder/create_void_future_builder.dart';
+import 'package:flutter_playground/ui/extension/async_snapshot_extension.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Previews a void [FutureBuilder] example.
@@ -15,8 +15,11 @@ class _MyStatefulWidgetState extends State<_MyStatefulWidget> {
   final _future = Future<void>.delayed(const Duration(seconds: 5), () {});
 
   @override
-  Widget build(BuildContext context) => createVoidFutureBuilder(
+  Widget build(BuildContext context) => FutureBuilder<void>(
     future: _future,
-    onData: () => const Center(child: FlutterLogo()),
+    builder: (context, snapshot) => snapshot.buildVoidWidget(
+      onData: () => const Center(child: FlutterLogo()),
+      errorLogMessage: 'FutureBuilder error',
+    ),
   );
 }

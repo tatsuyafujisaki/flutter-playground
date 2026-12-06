@@ -1,5 +1,5 @@
 import 'package:flutter/widget_previews.dart';
-import 'package:flutter_playground/ui/example/future_builder_and_stream_builder/future_builder/create_non_void_future_builder.dart';
+import 'package:flutter_playground/ui/extension/async_snapshot_extension.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Previews a non-void [FutureBuilder] example.
@@ -18,8 +18,11 @@ class _MyStatefulWidgetState extends State<_MyStatefulWidget> {
   );
 
   @override
-  Widget build(BuildContext context) => createNonVoidFutureBuilder<String>(
+  Widget build(BuildContext context) => FutureBuilder<String>(
     future: _future,
-    onData: (data) => Center(child: Text(data)),
+    builder: (context, snapshot) => snapshot.buildWidget(
+      onData: (data) => Center(child: Text(data)),
+      errorLogMessage: 'FutureBuilder error',
+    ),
   );
 }

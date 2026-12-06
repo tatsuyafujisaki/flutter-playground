@@ -1,5 +1,5 @@
 import 'package:flutter/widget_previews.dart';
-import 'package:flutter_playground/ui/example/future_builder_and_stream_builder/create_stream_builder.dart';
+import 'package:flutter_playground/ui/extension/async_snapshot_extension.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Previews a [StreamBuilder] displaying periodic counter events.
@@ -18,8 +18,11 @@ class _MyStatefulWidgetState extends State<_MyStatefulWidget> {
   );
 
   @override
-  Widget build(BuildContext context) => createStreamBuilder<String>(
+  Widget build(BuildContext context) => StreamBuilder<String>(
     stream: _countStream,
-    onData: (data) => Center(child: Text(data)),
+    builder: (context, snapshot) => snapshot.buildWidget(
+      onData: (data) => Center(child: Text(data)),
+      errorLogMessage: 'StreamBuilder error',
+    ),
   );
 }
