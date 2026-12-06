@@ -1,6 +1,6 @@
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:flutter_playground/data/model/chain_cafe.dart';
-import 'package:flutter_playground/data/provider/firebase_functions.dart';
+import 'package:flutter_playground/data/provider/firebase.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'places_repository.g.dart';

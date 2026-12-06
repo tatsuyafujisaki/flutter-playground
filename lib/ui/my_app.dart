@@ -2,8 +2,7 @@ import 'dart:async';
 import 'dart:developer' as developer;
 
 import 'package:firebase_analytics/firebase_analytics.dart';
-import 'package:flutter_playground/data/provider/firebase_analytics.dart';
-import 'package:flutter_playground/data/provider/firebase_remote_config.dart';
+import 'package:flutter_playground/data/provider/firebase.dart';
 import 'package:flutter_playground/l10n/app_localizations.dart';
 import 'package:flutter_playground/ui/page/home_page.dart';
 import 'package:flutter_playground/ui/provider/my_app_lifecycle_state.dart';

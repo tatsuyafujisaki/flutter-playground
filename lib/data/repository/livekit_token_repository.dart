@@ -1,6 +1,6 @@
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:flutter_playground/data/model/livekit_token_response.dart';
-import 'package:flutter_playground/data/provider/firebase_functions.dart';
+import 'package:flutter_playground/data/provider/firebase.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'livekit_token_repository.g.dart';
