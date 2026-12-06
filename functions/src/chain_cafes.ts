@@ -80,11 +80,11 @@ export function matchesWebsiteUri(
   domains: string[],
   websiteUri: string | undefined,
 ): boolean {
-  if (!websiteUri || !URL.canParse(websiteUri)) {
+  if (!websiteUri) {
     return false;
   }
-  const url = new URL(websiteUri);
-  if (url.protocol !== "http:" && url.protocol !== "https:") {
+  const url = URL.parse(websiteUri);
+  if (!url || (url.protocol !== "http:" && url.protocol !== "https:")) {
     return false;
   }
   const host = url.hostname.toLowerCase();

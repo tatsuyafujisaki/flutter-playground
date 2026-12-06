@@ -1,24 +1,14 @@
 import 'dart:io';
 
-import 'package:freezed_annotation/freezed_annotation.dart';
-
-part 'remove_where_example.freezed.dart';
-
-/// A fruit represented by an emoji.
-@freezed
-sealed class Fruit with _$Fruit {
-  /// Creates a [Fruit].
-  const factory({required String emoji}) = _Fruit;
+class const _Fruit(final String emoji) {
+  @override
+  String toString() => 'Fruit(emoji: $emoji)';
 }
 
 void main() {
-  final fruits = [
-    const Fruit(emoji: '🍎'),
-    const Fruit(emoji: '🍏'),
-    const Fruit(emoji: '🍊'),
-  ];
+  final fruits = [const _Fruit('🍎'), const _Fruit('🍏'), const _Fruit('🍊')];
 
   stdout.writeln(fruits);
-  fruits.removeWhere((fruits) => fruits.emoji == '🍏');
+  fruits.removeWhere((fruit) => fruit.emoji == '🍏');
   stdout.writeln(fruits);
 }

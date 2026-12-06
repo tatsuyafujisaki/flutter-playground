@@ -2,9 +2,9 @@ import 'dart:io';
 
 Future<void> main() async {
   stdout.writeln('-- Example of "Stream.listen(...)" --');
-  await showListenExample();
+  await _showListenExample();
   stdout.writeln('-- Example of "await for" --');
-  await showAwaitForExample();
+  await _showAwaitForExample();
 }
 
 Stream<String> _createStream() => Stream<String>.periodic(
@@ -12,8 +12,7 @@ Stream<String> _createStream() => Stream<String>.periodic(
   (count) => '$count!',
 ).take(3);
 
-/// Demonstrates consuming a stream using [Stream.listen].
-Future<void> showListenExample() async {
+Future<void> _showListenExample() async {
   stdout.writeln('👀Starts consuming a stream.');
   final subscription = _createStream().listen(
     (data) => stdout.writeln('👀$data'),
@@ -29,8 +28,7 @@ Future<void> showListenExample() async {
   await subscription.cancel();
 }
 
-/// Demonstrates consuming a stream using an `await for` loop.
-Future<void> showAwaitForExample() async {
+Future<void> _showAwaitForExample() async {
   stdout.writeln('👀Starts consuming a stream.');
   // Unlike listen(), "await for" waits until the stream is done.
   //

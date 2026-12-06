@@ -1,48 +1,48 @@
 import 'dart:io';
 
 class _MyClass() {
-  final _myNonFinalString = '🍎';
-  // Trying to replace myNonFinalString itself outside the class will cause a
+  final _myFinalString = '🍎';
+  // Trying to replace myFinalString itself outside the class will cause a
   // build error.
-  // myTemplateClass.myNonFinalString = '🍏'; // causes a build error.
-  String get myFinalString => _myNonFinalString;
+  // myClass.myFinalString = '🍏'; // causes a build error.
+  String get myFinalString => _myFinalString;
 
-  final _myList = <String>['🍎'];
+  final _myList = ['🍎'];
 
   // Trying to replace myList itself outside the class will cause a build error.
-  // myTemplateClass.myList = ['🍏']; // causes a build error.
+  // myClass.myList = ['🍏']; // causes a build error.
   //
   // Adding, deleting, or replacing items in myList outside of the class will
   // work.
-  // myTemplateClass.myList.clear();
-  // myTemplateClass.myList.addAll(['🍏']);
+  // myClass.myList.clear();
+  // myClass.myList.addAll(['🍏']);
   List<String> get myList => _myList;
 
   // Trying to replace myUnmodifiableList itself outside the class will cause a
   // build error.
-  // myTemplateClass.myUnmodifiableList = ['🍏']; // causes a build error.
+  // myClass.myUnmodifiableList = ['🍏']; // causes a build error.
   //
-  // Trying to add, delete, or replace items in myList outside the class ...
-  // ... will throw a runtime exception.
-  // myTemplateClass.myUnmodifiableList.clear();
-  // myTemplateClass.myUnmodifiableList.addAll(['🍏']);
+  // Trying to add, delete, or replace items in myUnmodifiableList outside the
+  // class will throw a runtime exception.
+  // myClass.myUnmodifiableList.clear();
+  // myClass.myUnmodifiableList.addAll(['🍏']);
   List<String> get myUnmodifiableList => .unmodifiable(_myList);
 }
 
 void main() {
-  final myTemplateClass = _MyClass();
+  final myClass = _MyClass();
 
-  // myTemplateClass.myNonFinalString = '🍏'; // causes a build error.
-  stdout.writeln(myTemplateClass.myFinalString);
+  // myClass.myFinalString = '🍏'; // causes a build error.
+  stdout.writeln(myClass.myFinalString);
 
-  // myTemplateClass.myList = ['🍏']; // causes a build error.
-  myTemplateClass.myList
+  // myClass.myList = ['🍏']; // causes a build error.
+  myClass.myList
     ..clear()
     ..addAll(['🍏']);
   stdout
-    ..writeln(myTemplateClass.myList)
-    // myTemplateClass.myUnmodifiableList = ['🍏']; // causes a build error.
-    // myTemplateClass.myUnmodifiableList.clear(); // throws a runtime exception.
-    // myTemplateClass.myUnmodifiableList.addAll(['🍏']); // throws a runtime exception.
-    ..writeln(myTemplateClass.myUnmodifiableList);
+    ..writeln(myClass.myList)
+    // myClass.myUnmodifiableList = ['🍏']; // causes a build error.
+    // myClass.myUnmodifiableList.clear(); // throws a runtime exception.
+    // myClass.myUnmodifiableList.addAll(['🍏']); // throws a runtime exception.
+    ..writeln(myClass.myUnmodifiableList);
 }

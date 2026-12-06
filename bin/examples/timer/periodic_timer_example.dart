@@ -1,26 +1,19 @@
 import 'dart:async';
 import 'dart:io';
 
-/// A periodic timer that can be restarted and canceled.
-class PeriodicRestartableTimer(
-  /// The interval between timer ticks.
+class _PeriodicRestartableTimer(
   final Duration duration,
-
-  /// The callback invoked on each timer tick.
   final void Function()? callback,
 ) {
-  /// Creates and starts a [PeriodicRestartableTimer].
   this {
     _timer = _createTimer();
   }
 
-  /// Cancels the active timer and starts a new periodic timer.
   void restart() {
     _timer.cancel();
     _timer = _createTimer();
   }
 
-  /// Cancels the active timer.
   void cancel() => _timer.cancel();
 
   Timer _createTimer() => .periodic(duration, (_) => callback?.call());
@@ -29,7 +22,7 @@ class PeriodicRestartableTimer(
 }
 
 void main() {
-  final timer = PeriodicRestartableTimer(
+  final timer = _PeriodicRestartableTimer(
     const Duration(seconds: 1),
     () => stdout.writeln(DateTime.now()),
   );

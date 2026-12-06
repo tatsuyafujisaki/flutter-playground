@@ -22,8 +22,7 @@ String myGeneratedRequiredParameter(Ref ref, String name) => 'Hello, $name!';
 String myGeneratedRequiredParameters(Ref ref, String name, int age) =>
     'Hello, $age-year-old $name!';
 
-/// Demonstrates using a generated boolean notifier provider.
-void showGeneratedBoolNotifierProviderExamples() {
+void _showGeneratedBoolNotifierProviderExamples() {
   final container = ProviderContainer();
   try {
     stdout.writeln(container.read(myBoolProvider)); // false
@@ -34,8 +33,7 @@ void showGeneratedBoolNotifierProviderExamples() {
   }
 }
 
-/// Demonstrates using generated function providers.
-void showGeneratedFunctionProviderExamples() {
+void _showGeneratedFunctionProviderExamples() {
   final container = ProviderContainer();
   try {
     stdout
@@ -57,8 +55,7 @@ void showGeneratedFunctionProviderExamples() {
   }
 }
 
-/// Demonstrates using a generated set notifier provider.
-void showGeneratedSetNotifierProviderExamples() {
+void _showGeneratedSetNotifierProviderExamples() {
   final container = ProviderContainer();
   try {
     stdout.writeln(container.read(mySetProvider)); // {}
@@ -102,7 +99,7 @@ class MySet extends _$MySet {
 }
 
 void main() {
-  showGeneratedBoolNotifierProviderExamples();
-  showGeneratedFunctionProviderExamples();
-  showGeneratedSetNotifierProviderExamples();
+  _showGeneratedBoolNotifierProviderExamples();
+  _showGeneratedFunctionProviderExamples();
+  _showGeneratedSetNotifierProviderExamples();
 }

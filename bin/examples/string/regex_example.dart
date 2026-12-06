@@ -6,17 +6,10 @@ final _urlPattern = RegExp(
   caseSensitive: false,
 );
 
-/// Extracts all URLs found in [input].
-Iterable<String> getUrls(String input) {
-  if (input.isEmpty) {
-    return [];
-  }
+Iterable<String> _getUrls(String input) =>
+    _urlPattern.allMatches(input).map((match) => match.group(0)).nonNulls;
 
-  return _urlPattern.allMatches(input).map((match) => match.group(0)).nonNulls;
-}
-
-/// Sample input text containing URLs for regex matching.
-const input = '''
+const _input = '''
 window.urlVideo = 'https://node34.vidstreamcdn.com/hls/5d59908aea5aa101a054dec2a1cd3aff/5d59908aea5aa101a054dec2a1cd3aff.playlist.m3u8';
 var playerInstance = jwplayer("myVideo");
 var countplayer = 1;
@@ -41,5 +34,5 @@ window.shouldChangeLink = function () {
 ''';
 
 void main() {
-  getUrls(input).forEach(stdout.writeln);
+  _getUrls(_input).forEach(stdout.writeln);
 }

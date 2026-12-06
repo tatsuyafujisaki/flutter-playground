@@ -19,7 +19,7 @@ Future<void> _printFuture<T>(
       .then(
         (value) {
           if (deliberatelyThrowErrorInsideThen) {
-            throw Exception('This exception originate in `then`.');
+            throw Exception('This exception originates in `then`.');
           }
           stdout.writeln('👀then.onValue: $value');
         },

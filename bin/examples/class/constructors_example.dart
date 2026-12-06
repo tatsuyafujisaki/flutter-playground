@@ -11,6 +11,9 @@ class _MyClass(final String sushi, [DateTime? dateTime]) {
     : this(fish + rice, dateTime);
 
   final DateTime myDateTime = dateTime ?? .now();
+
+  @override
+  String toString() => 'MyClass(sushi: $sushi, myDateTime: $myDateTime)';
 }
 
 void main() {

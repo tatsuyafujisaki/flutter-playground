@@ -1,17 +1,13 @@
 import 'dart:io';
 
-/// Constants representing fruit emojis.
-abstract final class Fruit {
-  /// The apple emoji.
+abstract final class _Fruit {
   static const apple = '🍎';
-
-  /// The orange emoji.
   static const orange = '🍊';
 }
 
 void main() {
-  const apple = Fruit.apple; // 🍎
-  const orange = Fruit.orange; // 🍊
+  const apple = _Fruit.apple; // 🍎
+  const orange = _Fruit.orange; // 🍊
   stdout
     ..writeln(apple)
     ..writeln(orange);
