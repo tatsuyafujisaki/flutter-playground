@@ -18,13 +18,11 @@ class _MyStatefulWidgetState extends State<_MyStatefulWidget> {
   );
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body: _SlidableListView<_MyData, int>(
-      list: _list,
-      getKey: (item) => item.id,
-      getString: (item) => item.text,
-      onPressed: (item) => setState(() => _list.remove(item)),
-    ),
+  Widget build(BuildContext context) => _SlidableListView<_MyData, int>(
+    list: _list,
+    getKey: (item) => item.id,
+    getString: (item) => item.text,
+    onPressed: (item) => setState(() => _list.remove(item)),
   );
 }
 

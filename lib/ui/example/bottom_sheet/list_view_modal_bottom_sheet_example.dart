@@ -7,15 +7,13 @@ Widget preview() => const _MyStatelessWidget();
 
 class const _MyStatelessWidget() extends StatelessWidget {
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body: Center(
-      child: IconButton(
-        onPressed: () => showModalBottomSheet<void>(
-          context: context,
-          builder: (_) => const _BottomSheetContent(),
-        ),
-        icon: const Icon(Icons.open_in_new),
+  Widget build(BuildContext context) => Center(
+    child: IconButton(
+      onPressed: () => showModalBottomSheet<void>(
+        context: context,
+        builder: (_) => const _BottomSheetContent(),
       ),
+      icon: const Icon(Icons.open_in_new),
     ),
   );
 }

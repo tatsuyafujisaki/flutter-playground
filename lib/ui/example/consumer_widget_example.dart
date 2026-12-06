@@ -26,16 +26,14 @@ class const _MyConsumerWidget() extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final albumsAsync = ref.watch(albumViewModelProvider);
 
-    return Scaffold(
-      body: switch (albumsAsync) {
-        AsyncData(:final value) => ListView.separated(
-          separatorBuilder: (context, index) => const Divider(),
-          itemCount: value.length,
-          itemBuilder: (context, index) => Text(value[index].title ?? ''),
-        ),
-        AsyncError(:final error) => Center(child: Text('Error: $error')),
-        AsyncLoading() => const Center(child: CircularProgressIndicator()),
-      },
-    );
+    return switch (albumsAsync) {
+      AsyncData(:final value) => ListView.separated(
+        separatorBuilder: (context, index) => const Divider(),
+        itemCount: value.length,
+        itemBuilder: (context, index) => Text(value[index].title ?? ''),
+      ),
+      AsyncError(:final error) => Center(child: Text('Error: $error')),
+      AsyncLoading() => const Center(child: CircularProgressIndicator()),
+    };
   }
 }
