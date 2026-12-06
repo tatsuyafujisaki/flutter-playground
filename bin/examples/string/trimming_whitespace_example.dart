@@ -1,6 +1,9 @@
 import 'dart:io';
 
-String _trimWhitespace(String s) => s.replaceAll(RegExp(r'\s'), '');
+final _whitespacePattern = RegExp(r'\s');
+
+String _trimWhitespace(String s) => s.replaceAll(_whitespacePattern, '');
+
 void main() {
   stdout.writeln(_trimWhitespace('🍎 🍏　🍊\n🍇')); // 🍎🍏🍊🍇
 }

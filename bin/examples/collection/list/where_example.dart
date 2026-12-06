@@ -20,7 +20,8 @@ void main() {
 }
 
 Iterable<String> _filterJpeg(Iterable<String> filenames) => filenames.where(
-  (filename) => {'.jpeg', '.jpg'}.contains(p.extension(filename.toLowerCase())),
+  (filename) =>
+      const {'.jpeg', '.jpg'}.contains(p.extension(filename.toLowerCase())),
 );
 
 Iterable<String> _filterPng(Iterable<String> filenames) => filenames.where(

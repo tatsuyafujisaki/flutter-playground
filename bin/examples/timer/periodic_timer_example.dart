@@ -16,16 +16,16 @@ class PeriodicRestartableTimer(
 
   /// Cancels the active timer and starts a new periodic timer.
   void restart() {
-    _timer?.cancel();
+    _timer.cancel();
     _timer = _createTimer();
   }
 
   /// Cancels the active timer.
-  void cancel() => _timer?.cancel();
+  void cancel() => _timer.cancel();
 
   Timer _createTimer() => .periodic(duration, (_) => callback?.call());
 
-  Timer? _timer;
+  late Timer _timer;
 }
 
 void main() {
