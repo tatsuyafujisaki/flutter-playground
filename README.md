@@ -93,5 +93,5 @@ Firebase options files:
 
 | Secret | How to create it |
 |---|---|
-| `FIREBASE_OPTIONS_DEV_BASE64` | `base64 -i lib/firebase_options_dev.dart` |
-| `FIREBASE_OPTIONS_PROD_BASE64` | `base64 -i lib/firebase_options_prod.dart` |
+| `FIREBASE_OPTIONS_DEV_BASE64` | `base64 < lib/firebase_options_dev.dart` |
+| `FIREBASE_OPTIONS_PROD_BASE64` | `base64 < lib/firebase_options_prod.dart` |

@@ -84,13 +84,13 @@ class MyBool extends _$MyBool {
 /// A notifier that manages a set of strings.
 @riverpod
 class MySet extends _$MySet {
+  @override
+  Set<String> build() => {};
+
   /// Adds [s] to the set.
   void add(String s) {
     state = {...state, s};
   }
-
-  @override
-  Set<String> build() => {};
 
   /// Removes [s] from the set.
   void remove(String s) {
