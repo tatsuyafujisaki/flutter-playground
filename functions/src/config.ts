@@ -1,5 +1,6 @@
+import { HttpsError, type CallableRequest } from "firebase-functions/https";
 import { setGlobalOptions } from "firebase-functions/options";
-import { defineBoolean } from "firebase-functions/params";
+import { defineBoolean, type SecretParam } from "firebase-functions/params";
 
 // Configured in a shared module imported by every function module so that,
 // under ESM module evaluation order, setGlobalOptions runs before any
@@ -13,3 +14,31 @@ setGlobalOptions({ region: "asia-northeast1" });
 export const enforceAppCheck = defineBoolean("ENFORCE_APP_CHECK", {
   default: false,
 });
+
+/**
+ * Returns the authentication data of request, or throws an "unauthenticated"
+ * HttpsError if the caller isn't signed in.
+ */
+export function requireAuth(
+  request: CallableRequest<unknown>,
+): NonNullable<CallableRequest["auth"]> {
+  if (!request.auth) {
+    throw new HttpsError("unauthenticated", "Authentication is required.");
+  }
+  return request.auth;
+}
+
+/**
+ * Returns the trimmed value of secret, or throws a "failed-precondition"
+ * HttpsError if it's empty.
+ */
+export function requireSecret(secret: SecretParam): string {
+  const value = secret.value().trim();
+  if (!value) {
+    throw new HttpsError(
+      "failed-precondition",
+      `The ${secret.name} secret must be configured.`,
+    );
+  }
+  return value;
+}

@@ -2,7 +2,7 @@ import { defineSecret } from "firebase-functions/params";
 import { HttpsError, onCall } from "firebase-functions/https";
 import { AccessToken } from "livekit-server-sdk";
 
-import { enforceAppCheck } from "./config.ts";
+import { enforceAppCheck, requireAuth, requireSecret } from "./config.ts";
 
 const livekitUrl = defineSecret("LIVEKIT_URL");
 const livekitApiKey = defineSecret("LIVEKIT_API_KEY");
@@ -29,12 +29,7 @@ export const generateLiveKitToken = onCall<
     enforceAppCheck,
   },
   async (request) => {
-    if (!request.auth) {
-      throw new HttpsError(
-        "unauthenticated",
-        "Authentication is required to generate a LiveKit token.",
-      );
-    }
+    const auth = requireAuth(request);
 
     const rawRoomName = request.data?.roomName;
     if (typeof rawRoomName !== "string") {
@@ -52,18 +47,12 @@ export const generateLiveKitToken = onCall<
       );
     }
 
-    const url = livekitUrl.value().trim();
-    const apiKey = livekitApiKey.value().trim();
-    const apiSecret = livekitApiSecret.value().trim();
-    if (!url || !apiKey || !apiSecret) {
-      throw new HttpsError(
-        "failed-precondition",
-        "LIVEKIT_URL, LIVEKIT_API_KEY, and LIVEKIT_API_SECRET secrets must be configured.",
-      );
-    }
+    const url = requireSecret(livekitUrl);
+    const apiKey = requireSecret(livekitApiKey);
+    const apiSecret = requireSecret(livekitApiSecret);
 
     const accessToken = new AccessToken(apiKey, apiSecret, {
-      identity: request.auth.uid,
+      identity: auth.uid,
       ttl: TOKEN_EXPIRATION_SECONDS,
     });
     accessToken.addGrant({

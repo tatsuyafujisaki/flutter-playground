@@ -2,7 +2,7 @@ import { defineSecret } from "firebase-functions/params";
 import { HttpsError, onCall } from "firebase-functions/https";
 import * as logger from "firebase-functions/logger";
 
-import { enforceAppCheck } from "./config.ts";
+import { enforceAppCheck, requireAuth, requireSecret } from "./config.ts";
 
 const googlePlacesApiKey = defineSecret("GOOGLE_PLACES_API_KEY");
 
@@ -191,12 +191,7 @@ export const searchNearbyChainCafes = onCall<
     enforceAppCheck,
   },
   async (request) => {
-    if (!request.auth) {
-      throw new HttpsError(
-        "unauthenticated",
-        "Authentication is required to search for chain cafes.",
-      );
-    }
+    requireAuth(request);
 
     const latitude = request.data?.latitude;
     const longitude = request.data?.longitude;
@@ -219,13 +214,7 @@ export const searchNearbyChainCafes = onCall<
       );
     }
 
-    const apiKey = googlePlacesApiKey.value().trim();
-    if (!apiKey) {
-      throw new HttpsError(
-        "failed-precondition",
-        "The GOOGLE_PLACES_API_KEY secret must be configured.",
-      );
-    }
+    const apiKey = requireSecret(googlePlacesApiKey);
 
     const viewport = buildViewport(latitude, longitude);
     let results: ChainCafePlace[][];
