@@ -125,21 +125,13 @@ class _GoogleMapsPageState extends ConsumerState<GoogleMapsPage> {
       final uri =
           _parseHttpUri(cafe.websiteUri) ?? _parseHttpUri(cafe.googleMapsUri);
       if (uri == null) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(context.l10n.googleMapsNoUrlAvailable(cafe.name)),
-          ),
-        );
+        _showSnackBar(context.l10n.googleMapsNoUrlAvailable(cafe.name));
         return;
       }
 
       final launched = await launchUrl(uri, mode: .externalApplication);
       if (!launched && mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(context.l10n.googleMapsCouldNotOpenUrl('$uri')),
-          ),
-        );
+        _showSnackBar(context.l10n.googleMapsCouldNotOpenUrl('$uri'));
       }
     } on Exception catch (error, stackTrace) {
       developer.log(
@@ -148,11 +140,7 @@ class _GoogleMapsPageState extends ConsumerState<GoogleMapsPage> {
         stackTrace: stackTrace,
       );
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(context.l10n.googleMapsFailedToOpenCafeUrl('$error')),
-          ),
-        );
+        _showSnackBar(context.l10n.googleMapsFailedToOpenCafeUrl('$error'));
       }
     } finally {
       if (mounted) {
@@ -161,11 +149,13 @@ class _GoogleMapsPageState extends ConsumerState<GoogleMapsPage> {
     }
   }
 
+  void _showSnackBar(String message) {
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
+  }
+
   Uri? _parseHttpUri(String? raw) {
-    if (raw == null || raw.isEmpty) {
-      return null;
-    }
-    final uri = Uri.tryParse(raw);
+    final uri = raw == null ? null : Uri.tryParse(raw);
     if (uri == null || (uri.scheme != 'http' && uri.scheme != 'https')) {
       return null;
     }
@@ -190,8 +180,7 @@ class _GoogleMapsPageState extends ConsumerState<GoogleMapsPage> {
           error.detail,
         ),
       };
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(message)));
+      _showSnackBar(message);
     });
     final state = ref.watch(googleMapsViewModelProvider);
 
