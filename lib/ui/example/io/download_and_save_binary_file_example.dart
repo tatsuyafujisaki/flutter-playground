@@ -28,6 +28,10 @@ Widget preview() => ProviderScope(
 /// Downloads binary data from [url] with [dio] and saves it to external
 /// storage.
 Future<String?> downloadAndSaveBinaryFile(Dio dio, String url) async {
-  final bytes = await downloadBinaryFile(dio, url);
-  return await saveBinaryFileToExternalStorageDirectory(bytes, p.basename(url));
+  final uri = Uri.parse(url);
+  final bytes = await downloadBinaryFile(dio, uri);
+  return await saveBinaryFileToExternalStorageDirectory(
+    bytes,
+    p.basename(uri.path),
+  );
 }

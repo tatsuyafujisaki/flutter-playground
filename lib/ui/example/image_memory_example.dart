@@ -42,7 +42,7 @@ class _MyStatefulWidgetState extends ConsumerState<_MyStatefulWidget> {
     try {
       final bytes = await downloadBinaryFile(
         ref.read(dioProvider),
-        _remoteImageUrl,
+        .parse(_remoteImageUrl),
       );
       if (!mounted) {
         return;
