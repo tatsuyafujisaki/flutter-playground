@@ -56,14 +56,7 @@ class _MyAppState extends ConsumerState<MyApp> {
       navigatorKey: _navigatorKey,
       home: const HomePage(),
       navigatorObservers: _navigatorObservers,
-      // AppLocalizations.localizationsDelegates registers the
-      // flutter_localizations delegates, whose MaterialLocalizations type
-      // differs from the one that material_ui widgets look up. Use the
-      // material_ui delegates instead.
-      localizationsDelegates: const [
-        AppLocalizations.delegate,
-        ...GlobalMaterialLocalizations.delegates,
-      ],
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
     );
   }
