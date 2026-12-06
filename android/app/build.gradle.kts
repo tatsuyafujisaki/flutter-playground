@@ -8,12 +8,6 @@ plugins {
     id("com.google.firebase.crashlytics")
 }
 
-val keystoreProperties = Properties()
-val keystorePropertiesFile = rootProject.file("key.properties")
-if (keystorePropertiesFile.exists()) {
-    keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
-}
-
 // Values passed with --dart-define or --dart-define-from-file.
 fun getDartDefine(key: String): String? =
     providers.gradleProperty("dart-defines").orNull
@@ -56,22 +50,26 @@ android {
     }
 
     signingConfigs {
-        create("release") {
-            keyAlias = keystoreProperties.getProperty("keyAlias")
-            keyPassword = keystoreProperties.getProperty("keyPassword")
-            storeFile = keystoreProperties.getProperty("storeFile")?.let { file(it) }
-            storePassword = keystoreProperties.getProperty("storePassword")
+        val keystorePropertiesFile = rootProject.file("key.properties")
+        if (keystorePropertiesFile.exists()) {
+            val keystoreProperties = Properties().apply {
+                keystorePropertiesFile.inputStream().use(::load)
+            }
+            val keystoreFile = keystoreProperties.getProperty("storeFile")?.let(::file)
+            if (keystoreFile?.exists() == true) {
+                create("release") {
+                    keyAlias = keystoreProperties.getProperty("keyAlias")
+                    keyPassword = keystoreProperties.getProperty("keyPassword")
+                    storeFile = keystoreFile
+                    storePassword = keystoreProperties.getProperty("storePassword")
+                }
+            }
         }
     }
 
     buildTypes {
         release {
-            val releaseSigningConfig = signingConfigs.getByName("release")
-            signingConfig = if (releaseSigningConfig.storeFile?.exists() == true) {
-                releaseSigningConfig
-            } else {
-                signingConfigs.getByName("debug")
-            }
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
         }
     }
 }
