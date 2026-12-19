@@ -16,5 +16,4 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
-      - run: go install github.com/google/yamlfmt/cmd/yamlfmt@latest
-      - run: yamlfmt -lint .
+      - run: go run github.com/google/yamlfmt/cmd/yamlfmt@latest --lint .
