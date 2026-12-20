@@ -73,3 +73,10 @@ android {
         }
     }
 }
+
+kotlin {
+    compilerOptions {
+        extraWarnings = true
+        progressiveMode = true
+    }
+}
