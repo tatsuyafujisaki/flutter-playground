@@ -53,7 +53,7 @@ class AlbumViewModel extends _$AlbumViewModel {
     Future<List<Album>> Function(List<Album> previousAlbums) action,
   ) async {
     final previousAlbums = state.value ?? const <Album>[];
-    state = const AsyncLoading();
+    state = const .loading();
     final nextState = await AsyncValue.guard(() => action(previousAlbums));
     if (ref.mounted) {
       state = nextState;

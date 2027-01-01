@@ -179,7 +179,7 @@ class LiveKitRoomViewModel extends _$LiveKitRoomViewModel {
       }
 
       final room = Room(
-        roomOptions: const RoomOptions(adaptiveStream: true, dynacast: true),
+        roomOptions: const .new(adaptiveStream: true, dynacast: true),
       );
       final roomListener = room.createListener()
         ..on<RoomDisconnectedEvent>((event) {

@@ -11,10 +11,10 @@ Widget preview() => Column(
     _createRoundedTextField(.none),
     // The border width is 0,
     // but the border style is NOT "BorderStyle.none".
-    _createRoundedTextField(const BorderSide(width: 0)),
+    _createRoundedTextField(const .new(width: 0)),
     // The border style is "BorderStyle.none",
     // but the border width is NOT 0.
-    _createRoundedTextField(const BorderSide(width: 100, style: .none)),
+    _createRoundedTextField(const .new(width: 100, style: .none)),
   ],
 );
 

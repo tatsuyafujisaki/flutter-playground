@@ -7,7 +7,7 @@ Widget preview() => OutlinedButton(
   onPressed: () {},
   style: OutlinedButton.styleFrom(
     backgroundColor: Colors.yellow,
-    side: const BorderSide(color: Colors.red),
+    side: const .new(color: Colors.red),
     shape: RoundedRectangleBorder(borderRadius: .circular(8)),
   ),
   child: const Text('Click me!', style: TextStyle(color: Colors.red)),
