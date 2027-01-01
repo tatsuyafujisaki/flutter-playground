@@ -18,15 +18,15 @@ Widget preview() => ProviderScope(
       idleLabel: 'Download & Save Text File',
       runningLabel: 'Downloading...',
       failureMessage: 'Failed to download and save text file',
-      onSave: () => downloadAndSaveTextFile(ref.read(dioProvider), _sampleUrl),
+      onSave: () =>
+          downloadAndSaveTextFile(ref.read(dioProvider), .parse(_sampleUrl)),
     ),
   ),
 );
 
-/// Downloads text content from [url] with [dio] and saves it to external
+/// Downloads text content from [uri] with [dio] and saves it to external
 /// storage.
-Future<String?> downloadAndSaveTextFile(Dio dio, String url) async {
-  final uri = Uri.parse(url);
+Future<String?> downloadAndSaveTextFile(Dio dio, Uri uri) async {
   final contents = await downloadTextFile(dio, uri);
   return await saveTextFileToExternalStorageDirectory(
     contents,

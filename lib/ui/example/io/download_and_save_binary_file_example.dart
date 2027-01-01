@@ -20,15 +20,14 @@ Widget preview() => ProviderScope(
       runningLabel: 'Downloading...',
       failureMessage: 'Failed to download and save binary file',
       onSave: () =>
-          downloadAndSaveBinaryFile(ref.read(dioProvider), _sampleUrl),
+          downloadAndSaveBinaryFile(ref.read(dioProvider), .parse(_sampleUrl)),
     ),
   ),
 );
 
-/// Downloads binary data from [url] with [dio] and saves it to external
+/// Downloads binary data from [uri] with [dio] and saves it to external
 /// storage.
-Future<String?> downloadAndSaveBinaryFile(Dio dio, String url) async {
-  final uri = Uri.parse(url);
+Future<String?> downloadAndSaveBinaryFile(Dio dio, Uri uri) async {
   final bytes = await downloadBinaryFile(dio, uri);
   return await saveBinaryFileToExternalStorageDirectory(
     bytes,
