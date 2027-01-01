@@ -68,7 +68,7 @@ class GoogleMapsViewModel extends _$GoogleMapsViewModel {
   var _searchGeneration = 0;
 
   @override
-  GoogleMapsState build() => const GoogleMapsState();
+  GoogleMapsState build() => const .new();
 
   /// Loads the device's location and starts a chain cafe search around it.
   ///

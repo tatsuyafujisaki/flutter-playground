@@ -120,7 +120,7 @@ class LiveKitRoomViewModel extends _$LiveKitRoomViewModel {
   @override
   LiveKitRoomState build() {
     ref.onDispose(() => unawaited(_releaseRoom()));
-    return const LiveKitRoomState();
+    return const .new();
   }
 
   Future<bool> _isRoomStale(Room room) async {
@@ -190,7 +190,7 @@ class LiveKitRoomViewModel extends _$LiveKitRoomViewModel {
           if (!ref.mounted) {
             return;
           }
-          state = LiveKitRoomState(
+          state = .new(
             status: switch (event.reason) {
               null || .clientInitiated => null,
               final reason => .new(.disconnected, reason.name),
@@ -251,9 +251,7 @@ class LiveKitRoomViewModel extends _$LiveKitRoomViewModel {
       if (!ref.mounted) {
         return;
       }
-      state = LiveKitRoomState(
-        status: .new(.tokenFetchFailed, error.displayMessage),
-      );
+      state = .new(status: .new(.tokenFetchFailed, error.displayMessage));
     } on Exception catch (error, stackTrace) {
       developer.log(
         'Failed to join LiveKit room',
@@ -264,7 +262,7 @@ class LiveKitRoomViewModel extends _$LiveKitRoomViewModel {
       if (!ref.mounted) {
         return;
       }
-      state = LiveKitRoomState(status: .new(.joinFailed, error.displayMessage));
+      state = .new(status: .new(.joinFailed, error.displayMessage));
     }
   }
 
@@ -274,7 +272,7 @@ class LiveKitRoomViewModel extends _$LiveKitRoomViewModel {
     if (!ref.mounted) {
       return;
     }
-    state = const LiveKitRoomState();
+    state = const .new();
   }
 
   Future<void> _releaseRoom() async {

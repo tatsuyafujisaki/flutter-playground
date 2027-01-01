@@ -11,8 +11,8 @@ Future<Uri?> getForceUpdateStoreUri(FirebaseRemoteConfig remoteConfig) async {
   try {
     await remoteConfig.setConfigSettings(
       RemoteConfigSettings(
-        fetchTimeout: const Duration(minutes: 1),
-        minimumFetchInterval: kDebugMode ? .zero : const Duration(hours: 12),
+        fetchTimeout: const .new(minutes: 1),
+        minimumFetchInterval: kDebugMode ? .zero : const .new(hours: 12),
       ),
     );
     await remoteConfig.setDefaults(const {'min_version': '0.0.0'});

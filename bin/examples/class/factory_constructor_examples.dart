@@ -2,7 +2,7 @@ import 'dart:io';
 
 class const _Person1(final String name, final int age) {
   factory fromJson(Map<String, dynamic> map) => switch (map) {
-    {'name': final String name, 'age': final int age} => _Person1(name, age),
+    {'name': final String name, 'age': final int age} => .new(name, age),
     _ => throw FormatException('Invalid person JSON: $map'),
   };
 }
