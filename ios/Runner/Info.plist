@@ -55,8 +55,6 @@
 			<key>UIImageName</key>
 			<string>LaunchImage</string>
 		</dict>
-		<key>UIMainStoryboardFile</key>
-		<string>Main</string>
 		<key>UISupportedInterfaceOrientations</key>
 		<array>
 			<string>UIInterfaceOrientationPortrait</string>
