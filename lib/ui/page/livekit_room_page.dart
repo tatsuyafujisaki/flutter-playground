@@ -86,7 +86,7 @@ class const _SetupView({
         if (status case final status?)
           Text(
             _describeStatus(context.l10n, status),
-            style: TextStyle(color: Theme.of(context).colorScheme.error),
+            style: TextStyle(color: ColorScheme.of(context).error),
           ),
         FilledButton.icon(
           onPressed: isJoining ? null : onJoin,
@@ -158,11 +158,11 @@ class const _RemoteVideos({
               const Icon(Icons.people_outline, size: 48),
               Text(
                 context.l10n.liveKitWaitingForRemoteParticipant,
-                style: Theme.of(context).textTheme.titleMedium,
+                style: TextTheme.of(context).titleMedium,
               ),
               Text(
                 context.l10n.liveKitRoomInfo(roomName, localIdentity),
-                style: Theme.of(context).textTheme.bodySmall,
+                style: TextTheme.of(context).bodySmall,
               ),
             ],
           ),
@@ -264,8 +264,8 @@ class const _CallControls({
               ),
               IconButton.filled(
                 style: IconButton.styleFrom(
-                  backgroundColor: Theme.of(context).colorScheme.error,
-                  foregroundColor: Theme.of(context).colorScheme.onError,
+                  backgroundColor: ColorScheme.of(context).error,
+                  foregroundColor: ColorScheme.of(context).onError,
                 ),
                 onPressed: onLeave,
                 tooltip: context.l10n.liveKitLeaveRoomTooltip,
@@ -301,14 +301,14 @@ class const _CallView({
           left: 16,
           right: 152,
           child: Material(
-            color: Theme.of(context).colorScheme.errorContainer,
+            color: ColorScheme.of(context).errorContainer,
             borderRadius: .circular(8),
             child: Padding(
               padding: const .all(8),
               child: Text(
                 _describeStatus(context.l10n, status),
                 style: TextStyle(
-                  color: Theme.of(context).colorScheme.onErrorContainer,
+                  color: ColorScheme.of(context).onErrorContainer,
                 ),
               ),
             ),
