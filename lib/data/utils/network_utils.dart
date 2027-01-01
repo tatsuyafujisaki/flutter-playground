@@ -18,13 +18,8 @@ Future<bool> get isOnline async {
   }
 }
 
-/// Checks with [dio] whether [url] responds with a 2xx HTTP status code.
-Future<bool> isUrlAccessible(Dio dio, String url) async {
-  final uri = Uri.tryParse(url);
-  if (uri == null) {
-    return false;
-  }
-
+/// Checks with [dio] whether [uri] responds with a 2xx HTTP status code.
+Future<bool> isUrlAccessible(Dio dio, Uri uri) async {
   final options = Options(validateStatus: (_) => true);
   try {
     final response = await dio.headUri<void>(uri, options: options);
@@ -37,7 +32,7 @@ Future<bool> isUrlAccessible(Dio dio, String url) async {
     };
   } on Exception catch (error, stackTrace) {
     developer.log(
-      'Failed to check URL accessibility: $url',
+      'Failed to check URL accessibility: $uri',
       error: error,
       stackTrace: stackTrace,
     );

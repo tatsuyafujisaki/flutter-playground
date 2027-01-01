@@ -21,10 +21,10 @@ sealed class ChainCafe with _$ChainCafe {
     required double longitude,
 
     /// The cafe's page on the official website of its chain.
-    required String websiteUri,
+    required Uri websiteUri,
 
     /// The Google Maps URL of the cafe.
-    String? googleMapsUri,
+    Uri? googleMapsUri,
   }) = _ChainCafe;
 
   /// Creates a [ChainCafe] from a JSON map.

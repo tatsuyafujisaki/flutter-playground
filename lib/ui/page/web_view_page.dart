@@ -7,8 +7,8 @@ import 'package:webview_flutter/webview_flutter.dart';
 
 /// A page that displays web content using a [WebViewWidget].
 class const WebViewPage({
-  /// The initial URL to load in the web view.
-  required final String url,
+  /// The initial URI to load in the web view.
+  required final Uri uri,
   super.key,
 
   /// An optional callback invoked when a custom back button is pressed.
@@ -16,10 +16,10 @@ class const WebViewPage({
   /// When omitted, [AppBar] uses its default back button.
   final VoidCallback? onBackPressed,
 
-  /// An optional cookie to set before loading [url].
+  /// An optional cookie to set before loading [uri].
   final WebViewCookie? cookie,
 }) extends StatefulWidget {
-  /// Creates a [WebViewPage] that loads [url].
+  /// Creates a [WebViewPage] that loads [uri].
   this;
 
   @override
@@ -64,10 +64,10 @@ class _WebViewPageState extends State<WebViewPage> {
       ),
     );
     try {
-      await _controller.loadRequest(.parse(widget.url));
+      await _controller.loadRequest(widget.uri);
     } on Exception catch (error, stackTrace) {
       developer.log(
-        'Failed to load URL in WebView: ${widget.url}',
+        'Failed to load URL in WebView: ${widget.uri}',
         error: error,
         stackTrace: stackTrace,
       );

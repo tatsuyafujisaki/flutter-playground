@@ -123,7 +123,7 @@ class _GoogleMapsPageState extends ConsumerState<GoogleMapsPage> {
 
     try {
       final uri =
-          _parseHttpUri(cafe.websiteUri) ?? _parseHttpUri(cafe.googleMapsUri);
+          _httpUriOrNull(cafe.websiteUri) ?? _httpUriOrNull(cafe.googleMapsUri);
       if (uri == null) {
         _showSnackBar(context.l10n.googleMapsNoUrlAvailable(cafe.name));
         return;
@@ -154,13 +154,10 @@ class _GoogleMapsPageState extends ConsumerState<GoogleMapsPage> {
         .showSnackBar(SnackBar(content: Text(message)));
   }
 
-  Uri? _parseHttpUri(String? raw) {
-    final uri = raw == null ? null : Uri.tryParse(raw);
-    if (uri == null || (uri.scheme != 'http' && uri.scheme != 'https')) {
-      return null;
-    }
-    return uri;
-  }
+  Uri? _httpUriOrNull(Uri? uri) =>
+      uri != null && (uri.isScheme('http') || uri.isScheme('https'))
+      ? uri
+      : null;
 
   @override
   Widget build(BuildContext context) {

@@ -26,7 +26,7 @@ class const HomePage({super.key}) extends StatelessWidget {
           ),
           _PageButton(
             label: context.l10n.webViewPageTitle,
-            builder: (_) => const WebViewPage(url: 'https://flutter.dev'),
+            builder: (_) => WebViewPage(uri: .parse('https://flutter.dev')),
           ),
         ],
       ),
