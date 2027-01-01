@@ -1,16 +1,17 @@
 {
-  "dependencies": {
-    "firebase-functions": "latest",
-    "livekit-server-sdk": "latest"
-  },
-  "devDependencies": {
-    "@types/node": "latest",
-    "typescript": "latest"
-  },
-  "engines": {
-    "node": "26"
-  },
-  "main": "src/index.ts",
-  "private": true,
-  "type": "module"
+	"dependencies": {
+		"firebase-functions": "latest",
+		"livekit-server-sdk": "latest"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "latest",
+		"@types/node": "latest",
+		"typescript": "latest"
+	},
+	"engines": {
+		"node": "26"
+	},
+	"main": "src/index.ts",
+	"private": true,
+	"type": "module"
 }

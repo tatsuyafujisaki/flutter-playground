@@ -56,4 +56,5 @@ jobs:
         with:
           node-version-file: functions/package.json
       - run: npm install --no-package-lock
+      - run: npx biome check
       - run: npx tsc

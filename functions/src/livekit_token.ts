@@ -1,5 +1,5 @@
-import { defineSecret } from "firebase-functions/params";
 import { HttpsError, onCall } from "firebase-functions/https";
+import { defineSecret } from "firebase-functions/params";
 import { AccessToken } from "livekit-server-sdk";
 
 import { enforceAppCheck, requireAuth, requireSecret } from "./config.ts";
@@ -12,57 +12,57 @@ const TOKEN_EXPIRATION_SECONDS = 3600;
 const ROOM_NAME_REGEX = /^[a-zA-Z0-9._-]{1,128}$/;
 
 interface GenerateLiveKitTokenRequest {
-  roomName?: unknown;
+	roomName?: unknown;
 }
 
 interface GenerateLiveKitTokenResponse {
-  url: string;
-  token: string;
+	url: string;
+	token: string;
 }
 
 export const generateLiveKitToken = onCall<
-  GenerateLiveKitTokenRequest,
-  Promise<GenerateLiveKitTokenResponse>
+	GenerateLiveKitTokenRequest,
+	Promise<GenerateLiveKitTokenResponse>
 >(
-  {
-    secrets: [livekitUrl, livekitApiKey, livekitApiSecret],
-    enforceAppCheck,
-  },
-  async (request) => {
-    const auth = requireAuth(request);
+	{
+		secrets: [livekitUrl, livekitApiKey, livekitApiSecret],
+		enforceAppCheck,
+	},
+	async (request) => {
+		const auth = requireAuth(request);
 
-    const rawRoomName = request.data?.roomName;
-    if (typeof rawRoomName !== "string") {
-      throw new HttpsError(
-        "invalid-argument",
-        "roomName must be a non-empty string.",
-      );
-    }
+		const rawRoomName = request.data?.roomName;
+		if (typeof rawRoomName !== "string") {
+			throw new HttpsError(
+				"invalid-argument",
+				"roomName must be a non-empty string.",
+			);
+		}
 
-    const roomName = rawRoomName.trim();
-    if (!ROOM_NAME_REGEX.test(roomName)) {
-      throw new HttpsError(
-        "invalid-argument",
-        "roomName must be 1-128 characters using letters, numbers, '.', '_', or '-'.",
-      );
-    }
+		const roomName = rawRoomName.trim();
+		if (!ROOM_NAME_REGEX.test(roomName)) {
+			throw new HttpsError(
+				"invalid-argument",
+				"roomName must be 1-128 characters using letters, numbers, '.', '_', or '-'.",
+			);
+		}
 
-    const url = requireSecret(livekitUrl);
-    const apiKey = requireSecret(livekitApiKey);
-    const apiSecret = requireSecret(livekitApiSecret);
+		const url = requireSecret(livekitUrl);
+		const apiKey = requireSecret(livekitApiKey);
+		const apiSecret = requireSecret(livekitApiSecret);
 
-    const accessToken = new AccessToken(apiKey, apiSecret, {
-      identity: auth.uid,
-      ttl: TOKEN_EXPIRATION_SECONDS,
-    });
-    accessToken.addGrant({
-      roomJoin: true,
-      room: roomName,
-      canPublish: true,
-      canSubscribe: true,
-      canPublishData: true,
-    });
+		const accessToken = new AccessToken(apiKey, apiSecret, {
+			identity: auth.uid,
+			ttl: TOKEN_EXPIRATION_SECONDS,
+		});
+		accessToken.addGrant({
+			roomJoin: true,
+			room: roomName,
+			canPublish: true,
+			canSubscribe: true,
+			canPublishData: true,
+		});
 
-    return { url, token: await accessToken.toJwt() };
-  },
+		return { url, token: await accessToken.toJwt() };
+	},
 );

@@ -1,4 +1,4 @@
-import { HttpsError, type CallableRequest } from "firebase-functions/https";
+import { type CallableRequest, HttpsError } from "firebase-functions/https";
 import { setGlobalOptions } from "firebase-functions/options";
 import { defineBoolean, type SecretParam } from "firebase-functions/params";
 
@@ -12,7 +12,7 @@ setGlobalOptions({ region: "asia-northeast1" });
 // providers (and debug tokens for debug builds) are registered in the Firebase
 // console; otherwise every call is rejected.
 export const enforceAppCheck = defineBoolean("ENFORCE_APP_CHECK", {
-  default: false,
+	default: false,
 });
 
 /**
@@ -20,12 +20,12 @@ export const enforceAppCheck = defineBoolean("ENFORCE_APP_CHECK", {
  * HttpsError if the caller isn't signed in.
  */
 export function requireAuth(
-  request: CallableRequest<unknown>,
+	request: CallableRequest<unknown>,
 ): NonNullable<CallableRequest["auth"]> {
-  if (!request.auth) {
-    throw new HttpsError("unauthenticated", "Authentication is required.");
-  }
-  return request.auth;
+	if (!request.auth) {
+		throw new HttpsError("unauthenticated", "Authentication is required.");
+	}
+	return request.auth;
 }
 
 /**
@@ -33,12 +33,12 @@ export function requireAuth(
  * HttpsError if it's empty.
  */
 export function requireSecret(secret: SecretParam): string {
-  const value = secret.value().trim();
-  if (!value) {
-    throw new HttpsError(
-      "failed-precondition",
-      `The ${secret.name} secret must be configured.`,
-    );
-  }
-  return value;
+	const value = secret.value().trim();
+	if (!value) {
+		throw new HttpsError(
+			"failed-precondition",
+			`The ${secret.name} secret must be configured.`,
+		);
+	}
+	return value;
 }
