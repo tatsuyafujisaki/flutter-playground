@@ -16,13 +16,18 @@ fun getDartDefine(key: String): String? =
         ?.find { it.startsWith("$key=") }
         ?.substringAfter("$key=")
 
+// https://developer.android.com/build/jdks#toolchain
+// https://kotlinlang.org/docs/gradle-configure-project.html#gradle-java-toolchains-support
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
 android {
     namespace = "com.tatsuyafujisaki.poc"
     compileSdk = 37
     ndkVersion = flutter.ndkVersion
-    // https://developer.android.com/build/jdks#toolchain
-    // https://kotlinlang.org/docs/gradle-configure-project.html#gradle-java-toolchains-support
-    java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
     defaultConfig {
         applicationId = "com.tatsuyafujisaki.poc"
